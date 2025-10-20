@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<base target="_top">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<title>Quick Start - Leaflet</title>
+	
+	<link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+		}
+		.leaflet-container {
+			height: 400px;
+			width: 600px;
+			max-width: 100%;
+			max-height: 100%;
+		}
+	</style>
+
+	
+</head>
+<body>
+
+
+
+<div id="map" style="width: 600px; height: 400px;"></div>
+<script>
+
+	const map = L.map('map').setView([51.505, -0.09], 13);
+
+	const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	}).addTo(map);
+
+	const marker = L.marker([51.5, -0.09]).addTo(map)
+		.bindPopup('<b>Hello world!</b><br />I am a popup.').openPopup();
+
+	const circle = L.circle([51.508, -0.11], {
+		color: 'red',
+		fillColor: '#f03',
+		fillOpacity: 0.5,
+		radius: 500
+	}).addTo(map).bindPopup('I am a circle.');
+        const polygon2 = L.polygon([
+		[33.97680032288555, -6.865789535004037],
+		[33.976721767244705, -6.866037635575821],
+		[33.976912545103716, -6.866132364885047],
+		[33.9770023227716, -6.8658977970717245]
+	], {
+		color: 'orange',
+		fillColor: '#FFA500',
+		fillOpacity: 0.5
+	}).addTo(map).bindPopup("département topo");
+
+	const polygon3 = L.polygon([
+		[33.975519298539396, -6.866572784323459],
+		[33.97540605596985, -6.866716926532451],
+		[33.9755287354134, -6.866899000901704],
+		[33.97564197781954, -6.866762445124764]
+	], {
+		color: 'darkred',
+		fillColor: '#FF4444',
+		fillOpacity: 0.5
+	}).addTo(map).bindPopup("laboratoire antidopage");
+
+
+
+        // Ligne entre deux points
+var ligne = L.polyline([
+  [33.977670122670325, -6.867118867987604],
+  [33.976364602724324, -6.866152699187325]
+], {
+  color: 'purple',    // couleur de la ligne
+  weight: 4,          // épaisseur
+  opacity: 0.8        // transparence
+}).addTo(map);
+	const popup = L.popup()
+		.setLatLng([51.513, -0.09])
+		.setContent('I am a standalone popup.')
+		.openOn(map);
+
+	function onMapClick(e) {
+		popup
+			.setLatLng(e.latlng)
+			.setContent(`You clicked the map at ${e.latlng.toString()}`)
+			.openOn(map);
+	}
+
+	map.on('click', onMapClick);
+
+</script>
+
+
+
+</body>
+</html>
